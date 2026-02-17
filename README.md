@@ -56,6 +56,22 @@ This project demonstrates a production-ready microservices architecture with ser
    mvn spring-boot:run
    ```
 
+### Optional: Zipkin Server for Distributed Tracing
+
+To enable distributed tracing visualization, download and run Zipkin server:
+
+1. **Download Zipkin Server**
+   - Download from: [Zipkin Server 3.5.1](https://repo1.maven.org/maven2/io/zipkin/zipkin-server/3.5.1/)
+   - Or use direct link: https://repo1.maven.org/maven2/io/zipkin/zipkin-server/3.5.1/zipkin-server-3.5.1-exec.jar
+
+2. **Run Zipkin Server**
+   ```bash
+   java -jar zipkin-server-3.5.1-exec.jar
+   ```
+   Access Zipkin UI at: http://localhost:9411
+
+**Note:** Zipkin server JAR is not included in this repository due to file size (125 MB). Download it separately if you need distributed tracing.
+
 ## 🔧 Technology Stack
 
 - **Framework:** Spring Boot 4.0.2
