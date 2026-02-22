@@ -11,6 +11,7 @@ This project demonstrates a production-ready microservices architecture with ser
 | Service | Description | Port | Technology Stack |
 |---------|-------------|------|------------------|
 | [Service Registry](./Service_Registry) | Eureka Server for service discovery | 8761 | Spring Cloud Netflix Eureka |
+| [API Gateway](./Api-Gateway) | Intelligent routing & entry point | 3333 | Spring Cloud Gateway, WebFlux |
 | [Admin Server](./Admin-Server) | Centralized monitoring & management | 8081 | Spring Boot Admin |
 | [Product Service](./Product_Servies) | Product management microservice | Dynamic | Spring Boot, Actuator, Zipkin |
 | [Notification Service](./Notification-services) | Notification handling service | 8082 | Spring Boot, Actuator, Zipkin |
@@ -37,20 +38,27 @@ This project demonstrates a production-ready microservices architecture with ser
    ```
    Access at: http://localhost:8761
 
-3. **Start Admin Server**
+3. **Start API Gateway**
+   ```bash
+   cd Api-Gateway
+   mvn spring-boot:run
+   ```
+   Access at: http://localhost:3333
+
+4. **Start Admin Server**
    ```bash
    cd Admin-Server
    mvn spring-boot:run
    ```
    Access at: http://localhost:8081
 
-4. **Start Product Service**
+5. **Start Product Service**
    ```bash
    cd Product_Servies
    mvn spring-boot:run
    ```
 
-5. **Start Notification Service**
+6. **Start Notification Service**
    ```bash
    cd Notification-services
    mvn spring-boot:run
@@ -78,6 +86,7 @@ To enable distributed tracing visualization, download and run Zipkin server:
 - **Cloud:** Spring Cloud 2025.1.0
 - **Java Version:** 21
 - **Service Discovery:** Netflix Eureka
+- **API Gateway:** Spring Cloud Gateway (WebFlux)
 - **Monitoring:** Spring Boot Admin 4.0.0
 - **Distributed Tracing:** Zipkin with Brave
 - **Observability:** Micrometer, Spring Actuator
@@ -85,9 +94,11 @@ To enable distributed tracing visualization, download and run Zipkin server:
 ## 📊 Key Features
 
 - ✅ Service Discovery & Registration
+- ✅ API Gateway with Intelligent Routing
 - ✅ Centralized Health Monitoring
 - ✅ Distributed Tracing
 - ✅ Actuator Endpoints for Metrics
+- ✅ Load Balancing
 - ✅ Auto-scaling Ready
 - ✅ Cloud-Native Architecture
 
@@ -96,8 +107,14 @@ To enable distributed tracing visualization, download and run Zipkin server:
 ```
 Service Registry (Eureka)
     ↓
-Admin Server ← Product Service
-             ← Notification Service
+API Gateway ← Admin Server
+    ↓            ↓
+    └────┬───────┘
+         ↓
+    ┌────┴────┐
+    ↓         ↓
+Product   Notification
+Service   Service
 ```
 
 ## 📝 Development
@@ -115,13 +132,17 @@ mvn test
 ## 🌐 Accessing Services
 
 - **Eureka Dashboard:** http://localhost:8761
+- **API Gateway:** http://localhost:3333
 - **Admin Dashboard:** http://localhost:8081
 - **Notification Service:** http://localhost:8082
+- **Product Service (via Gateway):** http://localhost:3333/place/
+- **Notification Service (via Gateway):** http://localhost:3333/notification/
 
 ## 📚 Documentation
 
 Detailed documentation for each service is available in their respective directories:
 - [Service Registry Documentation](./Service_Registry/README.md)
+- [API Gateway Documentation](./Api-Gateway/README.md)
 - [Admin Server Documentation](./Admin-Server/README.md)
 - [Product Service Documentation](./Product_Servies/README.md)
 - [Notification Service Documentation](./Notification-services/README.md)
