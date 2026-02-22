@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.cfs</groupId>
-	<artifactId>Notification_service</artifactId>
+	<artifactId>Notification-service</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>Notification_service</name>
 	<description>project for Spring Boot MicroServices</description>

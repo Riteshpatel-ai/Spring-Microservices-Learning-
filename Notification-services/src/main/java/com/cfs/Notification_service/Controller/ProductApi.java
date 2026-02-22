@@ -6,5 +6,5 @@ import org.springframework.web.bind.annotation.GetMapping;
 @FeignClient(name = "PRODUCT-SERVICE")
 public interface ProductApi {
     @GetMapping("/place")
-    public String placeOrder();
+     String placeOrder();
 }
